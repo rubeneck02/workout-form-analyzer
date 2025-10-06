@@ -1,0 +1,1210 @@
+include components-v1
+Phone id=login title="Login"notes="""
+- User enters username and password.
+- 'Sign in' checks credentials:
+    - On success → go to start.
+    - On failure → show error message.
+- 'Sign up' link takes user to registration screen.
+- Password field is masked.
+"""
+	Input label="Username" value="Ruben"
+	Input label=Password value=123456 type=password
+	Button content="Sign in" link=start
+	List
+		html"Don't have an account?"
+		ListItem text="Sign up" link="register"
+
+Phone id=register title="Register" notes=""" 
+- User fills in all fields to create an account.
+- Both password fields must match.
+- On 'Register':
+    - If valid → account is created → redirect to login.
+    - If errors → show appropriate messages (e.g., "Passwords don’t match").
+- Password fields are masked.
+"""
+	Input label=Name value="Ruben Eckelboom"
+	Input label=Username value="ruben.002"
+	Input label=Email value="Rube@gmail.com"
+	Input label=Password value=123456 type=password
+	Input label="Password again" value=123456 type=password
+
+	Button content="Register" link=login
+
+define LoggedInPhone(id,title,content,up?, notes?)
+	Phone id={id} title={title} up={up} content={content} notes={notes}
+		bar_right =
+			Icon icon="notification" link=notifications
+			Icon icon="user" link=profile
+
+
+		panel =
+			Button link=history content="History" icon=time
+			Button link=exercises content="Exercises" icon=walk
+			Button link=start content="Start Workout" icon=home
+			Button link=search content="Search" icon=search
+			Button link=premium content="Get premium" icon=bank
+
+LoggedInPhone id=notifications title="Notifications" notes="""
+- Shows activity from friends (e.g., PR updates).
+- Tap on a list item to view that user’s profile (link=profileOther).
+- 'Friend Requests' button takes user to friend requests screen.
+- Notifications include lift type, previous PR, new PR, reps, and date.
+"""
+	html"<h2>Notifications</h2>"
+
+	Button content="Friend Requests" link=friendRequests
+
+	List
+		ListItem text="Tim" subtext="Beat your Bench Press PR: yours 120kg x 1 → Tim 130kg (1 rep) on 12-07-2025" link="profileOther"
+		ListItem text="Henk" subtext="Beat your Squat PR: yours 150kg x 1 → Henk 150kg x 2 on 08-07-2025"
+
+
+LoggedInPhone id=friendRequests title="Friend Requests"  notes="""
+- Displays incoming friend requests.
+- Tap a name to view the sender's profile (link=profileOther).
+- Each request has 'Accept' and 'Reject' buttons:
+- Accepting adds user as a friend.
+- Rejecting dismisses the request."""
+	html"<h2>Friend Requests:</h2>"
+	List
+		ListItem text="Tim"  subtext="Has send you a friend request" link="profileOther"
+		.wt-columns
+			Button content="Accept" link=friendRequests
+			Button content="Reject" link=friendRequests
+
+		ListItem text="Henk"  subtext="Has send you a friend request"
+		.wt-columns
+			Button content="Accept" link=friendRequests
+			Button content="Reject" link=friendRequests
+
+
+LoggedInPhone id=premium title="Get Premium" notes="""
+- Shows two subscription options: Yearly and Monthly.
+- Yearly plan is visually highlighted and offers a discount + free trial.
+- Both plans include premium features like video storage and feedback.
+- Tapping a plan would initiate purchase flow.
+"""
+    html"""
+    <h2>Choose Your Plan</h2>
+    <p>Unlock faster processing, video storage, and advanced analysis.</p>
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+
+      <div style="border: 2px solid #4CAF50; padding: 20px; border-radius: 8px; width: 100%; background-color: #e6f4ea;">
+        <h3>Yearly Plan <span style="color: #4CAF50;">(Save 20%)</span></h3>
+        <p><strong>$99.99 / year</strong></p>
+        <ul>
+          <li>🚀 Instant cloud processing</li>
+          <li>📂 Video storage</li>
+          <li>🔍 Detailed feedback</li>
+          <li>🎁 Free 1-month trial</li>
+        </ul>
+      </div>
+	  
+
+      <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 100%;">
+        <h3>Monthly Plan</h3>
+        <p><strong>$9.99 / month</strong></p>
+        <ul>
+          <li>🚀 Instant cloud processing</li>
+          <li>📂 Video storage</li>
+          <li>🔍 Detailed feedback</li>
+        </ul>
+      </div>
+    </div>
+    """
+
+    Button content="Choose" link=premium
+
+
+
+
+
+LoggedInPhone id=start title="Start Workout"  notes="""
+- Start Workout' button begins a new workout (link=startedWorkoutEmpty).
+- Tabs show recent workouts by group: Friends, group2, group3.
+- Each list item shows date, top lifts, and reps/weights.
+- Tapping an item opens the details of that workout (link=historyWorkout).
+"""
+	Button content="Start Workout" link=startedWorkoutEmpty
+
+	html"<h2>Activity:</h2>"
+	Tabs
+		Tab title="Friends" selected={true}
+			List
+				html"<b>Tim</b>"
+				ListItem text="06-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg" link="historyWorkout"
+				html"<b>Tom</b>"
+				ListItem text="02-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+				html"<b>You</b>"
+				ListItem text="01-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+		Tab title="group2"
+			List
+				html"<b>Henk</b>"
+				ListItem text="06-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+				html"<b>Piet</b>"
+				ListItem text="02-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+				html"<b>Justin</b>"
+				ListItem text="01-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+		Tab title="group3"
+			List
+				html"<b>Ewout</b>"
+				ListItem text="06-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+				html"<b>Quinten</b>"
+				ListItem text="02-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+				html"<b>Adam</b>"
+				ListItem text="01-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+
+
+
+LoggedInPhone id=history title="History"  notes="""
+- Displays user's past workouts grouped by month.
+- Each list item shows date, top lifts, and weights.
+- Tapping an item opens the detailed workout view (link=historyWorkout).
+"""
+	html"<h2>History:</h2>"
+	List
+		html"<h3>June </h3>"
+		ListItem text="06-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg" link="historyWorkout"
+		html"<h3>May</h3>"
+		ListItem text="08-05-2025 &nbsp top weight" subtext="3 x Squats &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 140kg \n\n 3 x bicep curl &nbsp&nbsp&nbsp&nbsp&nbsp 20kg"
+		ListItem text="22-05-2025 &nbsp top weight" subtext="3 x Bench Press &nbsp&nbsp 120kg\n\n 3 x shoulder press 80kg"
+		html"<h3>April</h3>"
+		ListItem text="02-04-2025 &nbsp top weight" subtext="3 x Squats  &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 135kg"
+		ListItem text="28-04-2025 &nbsp top weight" subtext="3 x Bench Press &nbsp&nbsp 120kg"
+
+LoggedInPhone id=historyWorkout title="06-06-2025" notes="""
+- Displays full workout details by exercise.
+- Each exercise has sets, weight, and reps in a table format.
+- 'Feedback' text in the table indicates a clickable button (for now, tested via actual button at bottom).
+- 'Feedback' button links to the form analysis results (link=video2).
+- 'edit' button allows modifying the workout (link=editWorkout).
+"""
+	List
+		html"<h2>Workout:</h2>"
+		html"""
+		<b>Pull Ups</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th>Form feedback</th>
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>110kg</td>
+				<td>4</td>
+				<th><a>Feedback</a></th>
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>100kg</td>
+				<td>8</td>
+			</tr>
+			<tr>
+				<td>3</td>
+				<td>100kg</td>
+				<td>8</td>
+			</tr>
+		</table>
+		</div>"""
+		html"""
+		<b>Shoulder press</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th>Form feedback</th>
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>80kg</td>
+				<td>4</td>
+				<th><a>Feedback</a></th>
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>70kg</td>
+				<td>6</td>
+			</tr>
+			<tr>
+				<td>3</td>
+				<td>70kg</td>
+				<td>6</td>
+			</tr>
+		</table>
+		</div>"""
+		Button link=video2 content="Feedback"
+		Button link=editWorkout content="edit"
+
+LoggedInPhone id=video2 title="Uploaded video"  notes="""
+- Shows form analysis for a specific set (e.g., Pull Ups - Set 2).
+- Premium users see uploaded video preview and table of rep-by-rep feedback.
+- Non-premium users only see table of rep-by-rep feedback. (not the video).
+- Table includes repetition number, grade (1–10), and comments.
+- 'Delete Video' removes the upload (link=chooseMethod).
+- 'Back' returns to workout (link=historyWorkout).
+"""
+	List
+		html"<h2>Pull ups:</h2>"
+		html"10-06-2025"
+		html"Set 2"
+		img src="https://cdn.muscleandstrength.com/sites/default/files/barbell-bench-press_0.jpg"
+		html""" 
+		<table>
+			<tr>
+				<th>Repetition #</th>
+				<th>Grade (1-10)</th>
+				<th>Reason for Grade</th>
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>6.7</td>
+				<td>❌ Top not reached.</td>
+
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>8.5</td>
+				<td>⚠️ Some leg kipping.</td>
+			</tr>
+			</table>
+		"""
+		html"Grade set: <b>7.6</b>"
+		Button link=editWorkout content="Delete Video"
+		Button link=editWorkout content="Back"
+
+
+LoggedInPhone id=editWorkout title="Edit Workout "  notes="""
+- Displays the workout with exercises and their sets.
+- "+ Add Exercise" button opens a list to pick new exercises (link=exercisesWorkout).
+- Each exercise table shows sets with weight, reps, and controls.
+- "+ add set" adds a new set for that exercise.
+- Each set has a button to upload a video (currently at bottom for testing, link=chooseMethod).
+- the Feedback button will show you the results of the analysis
+- 'X' column lets you delete a set.
+- 'Save edit' saves changes and returns to start (link=start).
+- 'Cancel edit' discards changes and goes back to history (link=history).
+"""
+
+	List
+		html"<h2>Workout 06-06-2025:</h2>"
+		html"""
+		<b>Pull ups</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th>Form Feedback</th>
+				<th><a style="color: red;">X</a></th>
+
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>110kg</td>
+				<td>4</td>
+				<th><a>Feedback</th>
+
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>100kg</td>
+				<td>8</td>
+				<th><a>+ upload vid button</th>
+			</tr>
+            <tr>
+				<td>3</td>
+				<td>100kg</td>
+				<td>8</td>
+				<th><a>+ upload vid button</th>
+			</tr>
+			</table>
+			<b><a>+ add set</b>
+		</div>"""
+		html"""
+		<b>Shoulder press</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th>Form Feedback</th>
+				<th><a style="color: red;">X</a></th>
+
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>80kg</td>
+				<td>4</td>
+				<th><a>Feedback</th>
+
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>70kg</td>
+				<td>6</td>
+				<th><a>+ upload vid button</th>
+			</tr>
+            <tr>
+				<td>3</td>
+				<td>70kg</td>
+				<td>6</td>
+				<th><a>+ upload vid button</th>
+			</tr>
+			</table>
+			<b><a>+ add set</b>
+		</div>"""
+		Button link=exercisesWorkout content="+ Add Exercise"
+
+
+	Button link=chooseMethod content="+ upload vid button"
+	Button link=start content="Save edit"
+	Button link=history content="Cancel edit"
+
+LoggedInPhone id=startedWorkoutEmpty title="Started Workout"  notes="""
+- Shows an empty workout session screen.
+- "+ Add Exercise" button opens exercise selection list (link=exercisesWorkout).
+- "Finish workout" button ends the workout and returns to start (link=start).
+- "Cancel workout" button discards the workout and returns to start (link=start).
+"""
+
+	List
+		html"<h2>Workout:</h2>"
+		Button link=exercisesWorkout content="+ Add Exercise"
+
+
+	Button link=start content="Finish workout"
+	Button link=start content="Cancel workout"
+
+
+LoggedInPhone id=startedWorkout title="Started Workout"  notes="""
+- Displays ongoing workout with exercises and sets.
+- "+ Add Exercise" button opens exercise selection list (link=exercisesWorkout).
+- "+ add set" adds a new set to the exercise.
+- Each set shows weight, reps, and a button to upload a video and get feedback on your form (upload button currently at bottom for testing, link=chooseMethod).
+- Feedback button will show you the results of the analysis
+- You can change reps and weight values directly in each set.
+- 'X' column allows deleting a set.
+- "Finish workout" button saves and ends workout, returning to start (link=start).
+- "Cancel workout" discards workout and returns to start (link=start).
+"""
+
+	List
+		html"<h2>Workout:</h2>"
+		html"""
+		<b>Pull ups</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th>Form Feedback</th>
+				<th>X</th>
+
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>... kg</td>
+				<td>6</td>
+				<th><a>Feedback</th>
+
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>... kg</td>
+				<td>...</td>
+				<th><a>+ upload vid button</th>
+			</tr>
+			</table>
+			<b><a>+ add set</b>
+		</div>"""
+		Button link=exercisesWorkout content="+ Add Exercise"
+
+
+	Button link=chooseMethod content="+ upload vid button"
+	Button link=start content="Finish workout"
+	Button link=start content="Cancel workout"
+	
+
+LoggedInPhone id=exercisesWorkout title="Exercises"  notes="""
+- Displays a list of exercises.
+- Clicking on an exercise (e.g. Pull ups) selects it and returns to the workout screen (link=startedWorkout).
+
+"""
+
+	List
+		html"<h2>Exercises:</h2>"
+		ListItem text="Bench Press"
+		ListItem text="Squats"
+		ListItem text="Pull ups" link="startedWorkout"
+		ListItem text="Shoulder press"
+
+LoggedInPhone id=chooseMethod title="Upload video"  notes="""
+- Choose between two analyze modes:
+  - Standard: No reference video needed; requires strict camera positioning for best accuracy.
+  
+  - Reference: Requires a reference video; allows a bit more flexible camera angles with improved accuracy.
+- Each mode explains why and when to use it.
+- Use "Next" to proceed with the selected mode or "Back" to return.
+"""
+	html"<h2>Pull Ups:</h2>"
+	html"10-06-2025"
+	html"Set 2"
+
+	html"<b>Analyze modes:</b>"
+	Tabs
+		Tab title="Standard(recommended)" selected={true}
+			html"""
+			<table border="1">
+				<tbody>
+					<tr>
+					<td>✅ <em>No reference video required</em></td>
+					</tr>
+					<tr>
+					<td>📷 <em>Stricter camera position (center, bar height)</em></td>
+					</tr>
+					<tr>
+					<td>🔍 <em>Highest accuracy if recording rules followed</em></td>
+					</tr>
+				</tbody>
+				</table>
+
+			"""
+		Tab title="Reference"
+			List
+				ListItem text="Change reference video" link="referenceVideo" thumbnail=image
+				html"""
+					<table border="1">
+					<tbody>
+						<tr>
+						<td>✅ <em>Reference video required</em></td>
+						</tr>
+						<tr>
+						<td>📐 <em>More flexible camera angles</em></td>
+						</tr>
+						<tr>
+						<td>🎯 <em>Improved accuracy for less strict setups</em></td>
+						</tr>
+					</tbody>
+					</table>
+			"""
+	Button link=chooseProcessing content="Next"
+	Button link=startedWorkout content="back"
+
+LoggedInPhone id=chooseProcessing title="Upload video" notes="""
+- Select how your video will be processed for form feedback.
+- Two processing modes are available:
+  - On-Device: Fastest option, runs locally on your phone. Nothing is uploaded or stored.
+  
+  - Cloud Processing (Premium): Uses our secure server to process video. Video is saved for later reviewing.
+- Press "Next" to continue with the selected mode, or "Back" to return to the previous step.
+
+"""
+	html"<b>Processing Modes"
+	Tabs
+		Tab title="On-Device" selected={true}
+			html"""
+			<table border="1">
+			<tbody>
+				<tr>
+				<td>⚡️ <em>Instant feedback on each rep</em></td>
+				</tr>
+				<tr>
+				<td>📱 <em>Runs on your device (nothing stored)</em></td>
+				</tr>
+			</tbody>
+			</table>
+			"""
+		Tab title="Cloud Processing (Premium)"
+			html"""
+			<table border="1">
+			<tbody>
+				<tr>
+				<td>☁️ <em>Processed on our secure server</em></td>
+				</tr>
+				<tr>
+				<td>💾 <em>Video stored for later reviewing</em></td>
+				</tr>
+			</tbody>
+			</table>
+			"""
+	Button link=uploadVideo content="Next"
+	Button link=chooseMethod content="Back"
+
+
+
+LoggedInPhone id=uploadVideo title="Upload video"  notes="""
+- Upload a video for form feedback.
+- Video must meet the following core requirements:
+  • One person only (no bystanders).
+  • Full body always visible in frame.
+  • Wear clothes that contrast with the background.
+  • Start and end in the same position (e.g. hang still).
+- For best results: film from bar height and center the frame on the person.
+
+"""
+	List
+		html"<h2>Film Requirements:</h2>"
+		html"""
+		<ul style='padding-left: 18px;'>
+			<li><b>One person only:</b> No bystanders in frame.</li>
+			<li><b>Full body visible:</b> Stay in frame throughout the movement.</li>
+			<li><b>High contrast:</b> Wear clothes that stand out from the background.</li>
+			<li><b>Consistent pose:</b>Video must start and end in the starting position of a rep.</li>
+		</ul>
+		"""
+
+		html"<h3>Camera Tips:</h3>"
+		html"""
+		<ul style='padding-left: 18px;'>
+			<li><b>Bar height:</b> Set camera at bar level.</li>
+			<li><b>Center the frame:</b> Keep yourself centered in view.</li>
+		</ul>
+		"""
+
+		Button link=video content="Upload video"
+		Button link=chooseProcessing content="Back"
+
+
+
+LoggedInPhone id=video title="Uploaded video"  notes="""
+Displays the graded video results for the selected set.
+
+- Shows exercise, date, and set number.
+- Displays a preview thumbnail (if premium).
+- Shows a table with grades and feedback for each repetition (1–10 scale).
+- 'Grade set' shows average score across all reps.
+- 'Delete Video' button allows you to remove the video and associated feedback.
+- 'Back' returns to the workout screen.
+
+Note: Only premium users can view the actual video. Free users will only see the rep data and feedback.
+"""
+	List
+		html"<h2>Pull ups:</h2>"
+		html"10-06-2025"
+		html"Set 2"
+		img src="https://cdn.muscleandstrength.com/sites/default/files/barbell-bench-press_0.jpg"
+		html""" 
+		<table>
+			<tr>
+				<th>Repetition #</th>
+				<th>Grade (1-10)</th>
+				<th>Reason for Grade</th>
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>6.7</td>
+				<td>❌ Top not reached.</td>
+
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>8.5</td>
+				<td>⚠️ Some leg kipping.</td>
+			</tr>
+			</table>
+		"""
+		html"Grade set: <b>7.6</b>"
+		Button link=chooseMethod content="Delete Video"
+		Button link=startedWorkout content="Back"
+
+LoggedInPhone id=exercises title="Exercises"  notes="""
+Displays a list of available exercises.
+
+- Tapping an exercise (e.g., Bench Press) can show more info.
+- "+" button (floating action button) allows you to add a new exercise (link=addExercise).
+"""
+
+	List
+		html"<h2>Exercises:</h2>"
+		ListItem text="Bench Press" link="exerciseInfo"
+		ListItem text="Squats"
+		ListItem text="Pull ups"
+		ListItem text="Shoulder press"
+
+	ActionButton link=addExercise
+		RemixIcon icon=add
+
+LoggedInPhone id=referenceVideo title="Upload video"  notes="""
+Upload your personal reference video for the "Reference" analysis mode.
+
+- This video serves as the gold standard your other reps will be compared to.
+- Enables more flexible angles and form variations compared to the "Standard" method.
+- Should clearly show your ideal technique with full body in frame.
+- Helps improve grading accuracy for unique body types or custom movement styles.
+"""
+
+	List
+		html"""
+		<p><strong>Reference Video (for Reference Method)</strong></p>
+		<ul>
+			<li>✅ Used to compare your form directly to an ideal example</li>
+			<li>📏 Allows more a bit more flexible camera angles, positions and range of motion</li>
+		</ul>
+
+		<p>Upload a video of yourself performing your "perfect" rep. This will be used as your reference for comparison.</p>
+		"""
+		Button link=uploadVideo2 content="Next"
+		Button link=exerciseInfo content="Back"
+
+
+LoggedInPhone id=uploadVideo2 title="Upload video"  notes="""
+Upload your personal reference video for form comparison.
+
+- Used only in "Reference" mode to assess how closely your reps match your ideal form.
+- Make sure it shows your best possible technique.
+- Must follow core filming guidelines for accurate comparison.
+"""
+
+	List
+		html"<h2>Film Requirements:</h2>"
+		html"""
+		<ul style='padding-left: 18px;'>
+			<li><b>One person only:</b> No bystanders in frame.</li>
+			<li><b>Full body visible:</b> Stay in frame throughout the movement.</li>
+			<li><b>High contrast:</b> Wear clothes that stand out from the background.</li>
+			<li><b>Consistent pose:</b>Video must start and end in the starting position of a rep.</li>
+			<li><b>Camera Agnle:</b>Both arms still must be in frame at top position.</li>
+
+		</ul>
+		"""
+
+
+		Button link=exerciseInfo content="Upload video"
+		Button link=referenceVideo content="Back"
+
+LoggedInPhone id=exerciseInfo title="Bench Press"  notes="""
+View detailed stats and history for a specific exercise.
+
+- "History" tab shows past workouts using this exercise.
+- "Personal Record" displays your best lifts and progress chart.
+- "Leaderboard" ranks top lifts among friends or groups.
+- You can also upload a reference video for form comparison (used in analysis).
+"""
+    Button link=referenceVideo content="Upload reference video"
+
+    Tabs
+        Tab title="History"
+            List
+                html"<h3>June</h3>"
+                ListItem text="06-06-2025"  subtext="3 x Bench Press" link=historyWorkout
+                ListItem text="08-05-2025" subtext="3 x Bench Press"
+                ListItem text="22-05-2025" subtext="3 x Bench Press"
+                ListItem text="02-04-2025" subtext="3 x Bench Press"
+                ListItem text="28-04-2025" subtext="3 x Bench Press"
+        Tab title="Personal Record"
+            List
+            	html"<h2> Personal Record:</h2>"
+            	html"""
+            	<div style="border-style: solid; padding: 10px;">
+            	<table>
+					<tr>
+						<th>Weight</th>
+						<th>Reps</th>
+						<th>Form feedback</th>
+					</tr>
+					<tr>
+						<td>120kg</td>
+						<td>1</td>
+						<th><a>Feedback</th>
+					</tr>
+					<tr>
+						<td>100kg</td>
+						<td>10</td>
+						<th><a>Feedback</th>
+					</tr>
+                </table>
+                </div>"""
+            	html"<b>progression</b>"
+            	img src="https://owlcation.com/.image/ar_16:9%2Cc_fill%2Ccs_srgb%2Cq_auto:good%2Cw_1200/MTc0MTYyMTE1NzA2NDMwOTcy/how-to-draw-a-scientific-graph.gif"
+
+        Tab title="Leaderboard" selected={true}
+            Tabs
+                Tab title="Friends" selected={true}
+                    List
+                        html"<h2>Leaderboard friends:</h2>"
+                        html"""
+                        <b>Tim</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th>Form feedback</th>
+                            </tr>
+                            <tr>
+                                <td>130kg</td>
+                                <td>1</td>
+                                <th><a>Feedback</th>
+                            </tr>
+                        </table>
+                        </div>"""
+                        html"""
+                        <b>You</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th>Form feedback</th>
+                            </tr>
+                            <tr>
+                                <td>120kg</td>
+                                <td>1</td>
+                            </tr>
+                        </table>
+                        </div>"""
+                        html"""
+                        <b>Tom</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th>Form feedback</th>
+                            </tr>
+                            <tr>
+                                <td>110kg</td>
+                                <td>1</td>
+                            </tr>
+                        </table>
+                        </div>"""
+                Tab title="Group1"
+                    List
+                        html"<h2>Leaderboard Group1:</h2>"
+                        html"""
+                        <b>Henk</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th></t
+                            </tr>
+                            <tr>
+                                <td>130kg</td>
+                                <td>1</td>
+                                <th>Video</th>
+                            </tr>
+                        </table>
+                        </div>"""
+                        html"""
+                        <b>You</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th></t
+                            </tr>
+                            <tr>
+                                <td>120kg</td>
+                                <td>1</td>
+                            </tr>
+                        </table>
+                        </div>"""
+                        html"""
+                        <b>Jan</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th></t
+                            </tr>
+                            <tr>
+                                <td>110kg</td>
+                                <td>1</td>
+                            </tr>
+                        </table>
+                        </div>"""
+                Tab title="Group2"
+                    List
+                        html"<h2>Leaderboard Group2:</h2>"
+                        html"""
+                        <b>Pieter</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th></t
+                            </tr>
+                            <tr>
+                                <td>130kg</td>
+                                <td>1</td>
+                                <th>Video</th>
+                            </tr>
+                        </table>
+                        </div>"""
+                        html"""
+                        <b>You</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th></t
+                            </tr>
+                            <tr>
+                                <td>120kg</td>
+                                <td>1</td>
+                            </tr>
+                        </table>
+                        </div>"""
+                        html"""
+                        <b>Hans</b><br>
+                        <div style="border-style: solid; padding: 10px;">
+                        <table>
+                            <tr>
+                                <th>Weight</th>
+                                <th>Reps</th>
+                                <th></t
+                            </tr>
+                            <tr>
+                                <td>110kg</td>
+                                <td>1</td>
+                            </tr>
+                        </table>
+                        </div>"""
+            
+
+
+
+LoggedInPhone id=addExercise title="Add exercise"  notes="""
+Create a new exercise by entering its name and target muscle.
+
+- "Name" is the title of the exercise (e.g., Bicep Curl).
+- "Muscle worked" specifies the primary muscle group.
+- Press "Save" to add the exercise to your list (link=exercises).
+"""
+
+	Input label="Name" value="Bicep Curl"
+	html"""
+
+	<label for="muscle-worked">Muscle worked</label><br>
+	<select id="muscle-worked" name="muscle-worked">
+	<option value="arms" selected>Arms</option>
+	<option value="chest">Chest</option>
+	<option value="back">Back</option>
+	<option value="shoulders">Shoulders</option>
+	<option value="legs">Legs</option>
+	<option value="core">Core</option>
+	</select><br><br>
+	"""
+	Button link=exercises content="Save"
+
+LoggedInPhone id=search title="Search"  notes="""
+- Search input to find users or groups.
+- Filter your search results by tabs: "Friends" (default) and "Groups."
+- Results show with thumbnails and links to profiles or groups.
+- "Create Group" button to start a new group.
+"""
+	Input label="Searh" value="Tim"
+	html"<b>Filter search:</b>"
+	Tabs
+		Tab title="Friends" selected={true}
+			List
+				ListItem text="Tim" thumbnail=image link=profileOther
+		Tab title="Groups"
+			List
+				ListItem text="Group1" thumbnail=image link=group
+
+	ActionButton link=createGroup
+		RemixIcon icon=add
+
+
+LoggedInPhone id=createGroup title="Create Group"  notes="""
+- Enter group details:
+  - Group Name input field
+  
+  - Description input field
+- Option to upload a group picture.
+- Save button to create the group.
+"""
+	List
+		Input label="Group Name" value="Group3"
+		Input label=Description value="bla bla bla bla bla"
+		ListItem text="Upload picture" link="uploadGroupPicture" thumbnail=image
+		Button link=emptyGroup content=save
+
+LoggedInPhone id=uploadGroupPicture title="Create Group"  notes="""
+- Upload a picture for your group.
+- Choose an existing photo from your library or take a new picture.
+- Selected image will be shown as a thumbnail.
+- Buttons to go back to Create Group screen after selecting or taking a photo.
+"""
+
+	List
+		ListItem text="" link="" thumbnail=image
+		Button link="createGroup" content="Choose from library"
+		Button link="createGroup" content="Take picture"
+
+LoggedInPhone id=emptyGroup title="Group"  notes="""
+- Leave group button shown if a member.
+- Group profile page displaying group info and member list.
+- Shows group description.
+- Members tab lists all members; admin shown with crown icon next to their name.
+- Leaderboard tab shows member records and links to profiles.
+"""
+    List
+        ListItem text="Group1" subtext="bla bla bla bla bla" thumbnail="image"
+        Button link=emptyGroup content="Leave group"
+        html"<br>"
+        Tabs
+            Tab title="Members" selected={true}
+                List
+                    ListItem text="You 👑" thumbnail=image link=profile
+            Tab title="Leaderboard"
+                List
+                    ListItem text="You 👑" subtext="records: 20" thumbnail=image link=profile
+
+LoggedInPhone id=group title="Group"  notes="""
+- Group profile page displaying group info and description.
+- Join group button shown if not a member.
+- Members tab lists all members; admins marked with crown icon.
+- Clicking a member opens options (view profile, make admin, etc.).
+- Leaderboard tab shows member records with profile links.
+- Leave group button allows you to exit the group.
+"""
+    List
+        ListItem text="Group1" subtext="description blablabla" thumbnail="image"
+        Button link=group content="Join group"
+        html"<br>"
+        Tabs
+            Tab title="Members" selected={true}
+                List
+                    ListItem text="Tim 👑" thumbnail=image 
+                    ListItem text="Tom" thumbnail=image link=options
+                    ListItem text="Henk" thumbnail=image
+            Tab title="Leaderboard"
+                List
+                    html"<b>Most Records:</b>"
+                    ListItem text="1# Henk" subtext="records: 10" thumbnail=image
+                    ListItem text="2# Tom" subtext="records: 8" thumbnail=image
+                    ListItem text="2# Tim 👑" subtext="records: 2" thumbnail=image link=profileOther
+
+LoggedInPhone id=options title="Member options" notes="""
+- Member options page for managing group members.
+- Displays selected member's name.
+- Buttons to view profile, make admin, remove from group, and go back.
+"""
+	List
+		html"<h3>Tom</h3>"
+		Button link=profileOther content="View Profile"
+		Button link=group content="Make Admin"
+		Button link=group content="Remove from Group"
+		Button link=group content="Back"
+
+LoggedInPhone id=profile title="profile" notes="""
+- User profile page showing selected lifts and workout history.
+- Displays user name and profile picture with option to edit profile.
+- Tabs include:
+  - History: lists past workout sessions by month and date.
+  
+  - Showcase (default): highlights user’s proudest lifts with weights, reps, and Feedback links.
+    Includes a 'Choose lifts' button to select which lifts to showcase.
+
+  - Friends: shows user’s friends with thumbnails and profile links.
+  
+  - Groups: shows groups the user belongs to with thumbnails and links.
+"""
+    List
+        ListItem text="Ruben"  subtext="" thumbnail="image"
+        Button link=editProfile content="Change profile"
+        html"<br>"
+
+        Tabs
+            Tab title="History"
+                List
+                    html"<h3>June</h3>"
+                    ListItem text="06-06-2025"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg" link="historyWorkout"
+                    html"<h3>May</h3>"
+                    ListItem text="08-05-2025" subtext="3 x Squats"
+                    ListItem text="22-05-2025" subtext="3 x Bench Press"
+                    html"<h3>April</h3>"
+                    ListItem text="02-04-2025" subtext="3 x Squats"
+                    ListItem text="28-04-2025" subtext="3 x Bench Press"
+            Tab title="Showcase" selected={true}
+                List
+                    html"<h2> User proudest lifts:</h2>"
+                    html"""
+                    <b>Bench press</b><br>
+                    <div style="border-style: solid; padding: 10px;">
+                    <table>
+                        <tr>
+                            <th>Weight</th>
+                            <th>Reps</th>
+                            <th></th>
+                            <th>Form feedback</th>
+                        </tr>
+                        <tr>
+                            <td>100kg</td>
+                            <td>6</td>
+							<td></td>
+                            <th><a>Feedback</th>
+                        </tr>
+                    </table>
+                    </div>"""
+                    html"""
+                    <b>Squats</b><br>
+                    <div style="border-style: solid; padding: 10px;">
+                    <table>
+                        <tr>
+                            <th>Weight</th>
+                            <th>Reps</th>
+                            <th></th>
+                            <th>Form feedback</th>
+                        </tr>
+                        <tr>
+                            <td>140kg</td>
+                            <td>6</td>
+							<td></td>
+                            <th><a>Feedback</th>
+                        </tr>
+                    </table>
+                    </div>"""
+                    Button link=exercisesShowcase content="Choose lifts"
+            Tab title="Friends"
+                List
+                    ListItem text="Tim" thumbnail=image link=profileOther
+                    ListItem text="Tom" thumbnail=image
+            Tab title="Groups"
+                List
+                    ListItem text="Group2" thumbnail=image
+                    ListItem text="Group3" thumbnail=image link=emptyGroup
+
+LoggedInPhone id=profileOther title="profile"  notes="""
+- Public profile page to view another user's selected lifts and workout history.
+- Displays user name and profile picture with option to send a friend request.
+- Tabs include:
+  - History: shows past workout sessions by month and date.
+  
+  - Showcase (default): highlights user's proudest lifts with weight, reps, and links to system given form feedback.
+  
+  - Friends: lists the user's friends with thumbnails.
+  
+  - Groups: shows groups the user belongs to with thumbnails and links.
+"""
+
+    List
+        ListItem text="Tim"  subtext="" thumbnail="image"
+        Button content="Send friend request" link=profileOther
+        html"<br>"
+
+        Tabs
+            Tab title="History"
+                List
+                    html"<h3>June</h3>"
+                    ListItem text="06-06-2025"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg" link="historyWorkout"
+                    html"<h3>May</h3>"
+                    ListItem text="08-05-2025" subtext="3 x Squats"
+                    ListItem text="22-05-2025" subtext="3 x Bench Press"
+                    html"<h3>April</h3>"
+                    ListItem text="02-04-2025" subtext="3 x Squats"
+                    ListItem text="28-04-2025" subtext="3 x Bench Press"
+            Tab title="Showcase" selected={true}
+                List
+                    html"<h2> User proudest lifts:</h2>"
+                    html"""
+                    <b>Bench press</b><br>
+                    <div style="border-style: solid; padding: 10px;">
+                    <table>
+                        <tr>
+                            <th>Weight</th>
+                            <th>Reps</th>
+							<th>Form feedback</th>
+                        </tr>
+                        <tr>
+                            <td>100kg</td>
+                            <td>6</td>
+                            <th><a>Feedback</th>
+                        </tr>
+                    </table>
+                    </div>"""
+                    html"""
+                    <b>Squats</b><br>
+                    <div style="border-style: solid; padding: 10px;">
+                    <table>
+                        <tr>
+                            <th>Weight</th>
+                            <th>Reps</th>
+							<th>Form feedback</th>
+                        </tr>
+                        <tr>
+                            <td>140kg</td>
+                            <td>6</td>
+                            <th><a>Feedback</th>
+                        </tr>
+                    </table>
+                    </div>"""
+            Tab title="Friends"
+                List
+                    ListItem text="Tom" thumbnail=image
+            Tab title="Groups"
+                List
+                    ListItem text="Group1" thumbnail=image link=group
+                    ListItem text="Group2" thumbnail=image
+
+
+LoggedInPhone id=editProfile title="Edit profile" notes="""
+- Edit profile page where users can update their personal information.
+- Options to change profile.
+- Input fields for Name and Username.
+- Save button to apply changes and return to profile page.
+"""
+	List
+		ListItem text="Change profile picture" link="uploadProfilePicture" thumbnail=image
+		Input label=Name value="Ruben Eckelboom"
+		Input label=Username value="ruben.002"
+		Button link="profile" content="Save"
+
+
+
+LoggedInPhone id=uploadProfilePicture title="Edit profile" notes="""
+- Upload profile picture page allowing users to update their profile image.
+- Displays current profile picture as a thumbnail.
+- Buttons to choose an image from the library or take a new picture.
+- Both buttons return to the edit profile page after selection.
+"""
+	List
+		ListItem text="" link="" thumbnail=image
+		Button link="editProfile" content="Choose from library"
+		Button link="editProfile" content="Take picture"
+
+LoggedInPhone id=exercisesShowcase title="Exercises to show" notes="""
+- Showcase exercises page listing exercises a user wants to display on their profile.
+"""
+	List
+		html"<h2>Exercises:</h2>"
+		ListItem text="Bench Press" link="exerciseShow"
+		ListItem text="Squats"
+		ListItem text="Pull ups"
+		ListItem text="Shoulder press"
+
+LoggedInPhone id=exerciseShow title="Bench Press" notes="""
+- Exercise detail page showing a user's personal record for that lift.
+- Displays a table with weight, reps, and a column for feedback or video links.
+- Includes a button linking back to the user profile or to detailed feedback.
+"""
+
+    List
+        html"<h2> Personal Record:</h2>"
+        html"""
+		<table>
+			<tr>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th></t
+			</tr>
+		</table>"""
+        Button link=profile content="120kg 1 Feedback"
+
+    

@@ -1,0 +1,63 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+
+title C4 Level 2 (Scalable & Reliable FastAPI Architecture)
+
+Person(user, "Fitness Enthusiast", "A user tracking workouts and connecting with friends.")
+
+System_Boundary(fitnessTracker, "Fitness Workout Tracker Application") {
+    Container(app, "Mobile App", "Flutter + MediaPipe", "Cross-platform app for workout logging, social feed, video upload, profile management, and on-device video analysis.")
+
+    Container(lb, "API Load Balancer", "AWS Application Load Balancer (ALB)", "Routes HTTPS requests to FastAPI containers running on AWS Fargate. Supports auto-scaling, health checks, and secure traffic management.")
+
+    Container(apiService, "API Service", "FastAPI (AWS Fargate)", "Handles all client logic, including workouts, social features, etc.")
+    
+    Container(primaryDB, "Workout Database (Primary)", "PostgreSQL", "Handles all writes for user data, workout logs, and social connections.")
+    
+    Container(readReplicas, "Workout Database (Read Replicas)", "PostgreSQL Replicas", "Serve read queries to scale read performance and reduce load on primary.")
+    
+    Container(queue, "Message Queue", "Redis Queue", "Queues video processing jobs asynchronously.")
+
+    Container(videoWorker, "Video Analysis Workers", "AWS Fargate + MediaPipe", "Auto-scaling container workers process videos from the queue and send results to the API Service.")
+}
+
+System_Ext(videoStorage, "Video Storage", "AWS S3", "Stores raw and processed workout videos.")
+System_Ext(cdn, "Content Delivery Network (CDN)", "CloudFront", "Delivers workout videos globally with low latency.")
+System_Ext(externalAuth, "Firebase Authentication", "OAuth2", "Handles user identity and authentication.")
+System_Ext(notificationService, "Firebase Cloud Messaging", "FCM", "Sends real-time notifications to users.")
+System_Ext(payment, "External Payment Service", "Stripe", "Handles user payments and subscriptions.")
+System_Ext(monitoring, "Monitoring & Alerting", "AWS CloudWatch + Logging", "Monitors system health, metrics, logs, and triggers alerts to ensure scalability and reliability.")
+
+' Relationships
+Rel(user, app, "Uses", "HTTPS")
+Rel(app, lb, "Connects to", "HTTPS")
+Rel(lb, apiService, "Distributes requests", "Load Balanced")
+Rel(app, videoStorage, "Uploads video using pre-signed URL", "HTTPS / S3 API")
+
+
+Rel(apiService, primaryDB, "Writes data", "SQL")
+Rel(apiService, readReplicas, "Reads data", "SQL")
+Rel(primaryDB, readReplicas, "Replicates data to", "Streaming replication")
+
+Rel(apiService, queue, "Enqueues video processing jobs", "Redis")
+Rel(queue, videoWorker, "Triggers job processing", "Redis Subscription")
+Rel(videoWorker, videoStorage, "Reads & writes video files", "HTTPS / S3 API")
+
+Rel(videoWorker, apiService, "Sends processed results", "HTTPS / REST API")
+
+Rel(apiService, notificationService, "Triggers push notifications", "HTTPS / FCM API")
+Rel(notificationService, app, "Delivers updates", "Firebase SDK")
+
+Rel(videoStorage, cdn, "Serves videos through", "HTTPS")
+Rel(app, cdn, "Streams videos", "HTTPS")
+
+Rel(app, externalAuth, "Authenticates via Firebase SDK", "OAuth2")
+Rel(apiService, externalAuth, "Verifies ID tokens", "Firebase Admin SDK")
+Rel(apiService, payment, "Processes payments and subscriptions", "HTTPS / REST API")
+Rel(app, payment, "Initiates payment flows", "HTTPS")
+
+Rel(monitoring, fitnessTracker, "Monitors overall system health and performance", "CloudWatch Metrics and Logs")
+
+@enduml

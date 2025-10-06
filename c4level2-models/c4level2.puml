@@ -1,0 +1,39 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+
+title C4 Level 2 Container Diagram: Fitness Workout Tracker
+
+Person(user, "Fitness Enthusiast", "Tracks workouts, uploads videos, gets feedback, and subscribes to premium features.")
+
+System_Boundary(fitnessApp, "Fitness Workout Tracker") {
+  Container(app, "Mobile App", "Flutter + MediaPipe", "Cross-platform app for workout logging, social feed, video upload, profile management, and on-device video analysis.")
+  Container(apiService, "API Service", "Python + FastAPI", "Provides REST API for workouts, social features, user management, video feedback, and subscription management.")
+  Container(database, "Database", "PostgreSQL", "Stores user profiles, workout logs, PRs, subscriptions, videos, and social connections.")
+  Container(videoAnalysisService, "Video Analysis Service", "Python + MediaPipe", "Server-side service that fetches videos from storage, runs analysis, and stores processed output.")
+}
+
+System_Ext(videoStorage, "Video Storage", "AWS S3", "Stores raw and processed workout videos.")
+System_Ext(auth, "Authentication", "Firebase Auth", "Handles user authentication and identity.")
+System_Ext(paymentProvider, "Stripe Payments", "Stripe", "Handles secure subscription payments for premium features.")
+System_Ext(fcm, "Push Notification Service", "Firebase Cloud Messaging (FCM)", "Delivers push notifications to users.")
+
+Rel(user, app, "Uses", "HTTPS")
+Rel(app, apiService, "Calls API", "HTTPS (REST)")
+Rel(app, videoStorage, "Uploads raw workout videos", "S3 API")
+
+Rel(apiService, database, "Reads/Writes data", "SQL")
+Rel(apiService, videoAnalysisService, "Sends S3 URL + metadata for analysis", "Internal API")
+Rel(videoAnalysisService, videoStorage, "Fetches original and stores processed videos", "S3 API")
+Rel(videoAnalysisService, apiService, "Returns analysis results (e.g. JSON)", "Callback API")
+
+Rel(apiService, fcm, "Triggers push notifications", "FCM API")
+Rel(fcm, app, "Delivers notifications", "Firebase Messaging")
+
+Rel(app, auth, "Authenticates via Firebase SDK", "OAuth2")
+Rel(apiService, auth, "Verifies ID tokens", "Firebase Admin SDK")
+Rel(app, paymentProvider, "Opens Checkout URL", "HTTPS / WebView")
+Rel(apiService, paymentProvider, "Creates checkout session & listens to webhooks", "Stripe API")
+
+@enduml

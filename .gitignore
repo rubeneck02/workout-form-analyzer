@@ -1,0 +1,23 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE files
+.vscode/
+.vs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large binary files
+*.so
+*.dll
+*.dylib
+
+# Video files (optional - these can be large)
+*.mp4
+*.avi
+*.mov

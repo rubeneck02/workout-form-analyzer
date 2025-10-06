@@ -1,0 +1,556 @@
+include components-v1
+Phone id=login title="Login"
+	Input label=Name value="Ruben"
+	Input label=Password value=123456 type=password
+	Button content="Sign in" link=start
+
+define LoggedInPhone(id,title,content,up?, notes?)
+	Phone id={id} title={title} up={up} content={content} notes={notes}
+		bar_right =
+			html "Ruben"
+
+		panel =
+			Button link=profile content="Profile" icon=user
+			Button link=history content="History" icon=time
+			Button link=start content="Start Workout" icon=home
+			Button link=exercises content="Exercises" icon=search
+			Button link=friends content="Friends" icon=team
+
+
+LoggedInPhone id=start title="Start Workout"
+	Button content="Start Workout" link=startedWorkoutEmpty
+
+	List
+		html"<h2>Activity friends:</h2>"
+		html"Tim"
+		ListItem text="06-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg" link="historyWorkout"
+		html"Tom"
+		ListItem text="02-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+		html"<b>You</b>"
+		ListItem text="01-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg"
+
+
+
+LoggedInPhone id=history title="History"
+	html"<h2>History:</h2>"
+	List
+		html"<h3>June </h3>"
+		ListItem text="06-06-2025 &nbsp top weight"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg" link="historyWorkout"
+		html"<h3>May</h3>"
+		ListItem text="08-05-2025 &nbsp top weight" subtext="3 x Squats &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 140kg \n\n 3 x bicep curl &nbsp&nbsp&nbsp&nbsp&nbsp 20kg"
+		ListItem text="22-05-2025 &nbsp top weight" subtext="3 x Bench Press &nbsp&nbsp 120kg\n\n 3 x shoulder press 80kg"
+		html"<h3>April</h3>"
+		ListItem text="02-04-2025 &nbsp top weight" subtext="3 x Squats  &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 135kg"
+		ListItem text="28-04-2025 &nbsp top weight" subtext="3 x Bench Press &nbsp&nbsp 120kg"
+
+LoggedInPhone id=historyWorkout title="06-06-2025"
+	List
+		html"<h2>Workout:</h2>"
+		html"""
+		<b>Pull Ups</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th></th>
+
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>110kg</td>
+				<td>4</td>
+				<th>Video</th>
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>100kg</td>
+				<td>8</td>
+			</tr>
+			<tr>
+				<td>3</td>
+				<td>100kg</td>
+				<td>8</td>
+			</tr>
+			</table>
+		</div>"""
+		html"""
+		<b>Shoulder press</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th></th>
+
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>80kg</td>
+				<td>4</td>
+				<th>Video</th>
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>70kg</td>
+				<td>6</td>
+			</tr>
+			<tr>
+				<td>3</td>
+				<td>70kg</td>
+				<td>6</td>
+			</tr>
+			</table>
+		</div>"""
+		Button link=video2 content="video"
+		Button link=editWorkout content="edit"
+
+LoggedInPhone id=video2 title="Uploaded video"
+	List
+		html"<h2>Bench press:</h2>"
+		html"10-06-2025"
+		html"Set 2"
+		img src="https://cdn.muscleandstrength.com/sites/default/files/barbell-bench-press_0.jpg"
+		html""" 
+		<table>
+			<tr>
+				<th>Repetition #</th>
+				<th>Grade (1-10)</th>
+				<th>Reason for Grade</th>
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>8</td>
+				<td>could have gone lower.</td>
+
+			</tr>
+			<tr>
+				<td>3</td>
+				<td>6</td>
+				<td>Didn't go up for a decent amount.</td>
+			</tr>
+			</table>
+		"""
+		html"Grade set: <b>7</b>"
+		Button link=extraInfo content="More info"
+		Button link=uploadVideo content="Delete Video"
+		Button link=historyWorkout content="Back"
+
+
+LoggedInPhone id=editWorkout title="Edit Workout "
+	List
+		html"<h2>Workout 06-06-2025:</h2>"
+		html"""
+		<b>Pull ups</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th></th>
+				<th>X</th>
+
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>110kg</td>
+				<td>4</td>
+				<th>Video</th>
+
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>100kg</td>
+				<td>8</td>
+				<th>+ upload vid button</th>
+			</tr>
+            <tr>
+				<td>3</td>
+				<td>100kg</td>
+				<td>8</td>
+				<th>+ upload vid button</th>
+			</tr>
+			</table>
+			<b>+ add set</b>
+		</div>"""
+		html"""
+		<b>Shoulder press</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th></th>
+				<th>X</th>
+
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>80kg</td>
+				<td>4</td>
+				<th>Video</th>
+
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>70kg</td>
+				<td>6</td>
+				<th>+ upload vid button</th>
+			</tr>
+            <tr>
+				<td>3</td>
+				<td>70kg</td>
+				<td>6</td>
+				<th>+ upload vid button</th>
+			</tr>
+			</table>
+			<b>+ add set</b>
+		</div>"""
+		Button link=exercisesWorkout content="+ Add Exercise"
+
+
+	Button link=uploadVideo content="+ upload vid button"
+	Button link=start content="Save edit"
+	Button link=history content="Cancel edit"
+
+LoggedInPhone id=startedWorkoutEmpty title="Started Workout"
+
+	List
+		html"<h2>Workout:</h2>"
+		Button link=exercisesWorkout content="+ Add Exercise"
+
+
+	Button link=start content="Finish workout"
+	Button link=start content="Cancel workout"
+
+
+LoggedInPhone id=startedWorkout title="Started Workout"
+
+	List
+		html"<h2>Workout:</h2>"
+		html"""
+		<b>Bench press</b><br>
+		<div style="border-style: solid; padding: 10px;">
+		<table>
+			<tr>
+				<th>Set</th>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th></th>
+				<th>X</th>
+
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>100kg</td>
+				<td>6</td>
+				<th>Video</th>
+
+			</tr>
+			<tr>
+				<td>2</td>
+				<td>... kg</td>
+				<td>...</td>
+				<th>+ upload vid button</th>
+			</tr>
+			</table>
+			<b>+ add set</b>
+		</div>"""
+		Button link=exercisesWorkout content="+ Add Exercise"
+
+
+	Button link=uploadVideo content="+ upload vid button"
+	Button link=start content="Finish workout"
+	Button link=start content="Cancel workout"
+	
+
+LoggedInPhone id=exercisesWorkout title="Exercises"
+
+	List
+		html"<h2>Exercises:</h2>"
+		ListItem text="Bench Press" link="startedWorkout"
+		ListItem text="Squats"
+		ListItem text="Pull ups"
+		ListItem text="Shoulder press"
+
+	ActionButton link=addExercise
+		RemixIcon icon=add
+
+LoggedInPhone id=uploadVideo title="Upload video"
+	List
+		html"<h2>Bench press:</h2>"
+		html"10-06-2025"
+		html"Set 2"
+		Button link=video content="Upload video"
+		Button link=startedWorkout content="Back"
+
+
+LoggedInPhone id=video title="Uploaded video"
+	List
+		html"<h2>Bench press:</h2>"
+		html"10-06-2025"
+		html"Set 2"
+		img src="https://cdn.muscleandstrength.com/sites/default/files/barbell-bench-press_0.jpg"
+		html""" 
+		<table>
+			<tr>
+				<th>Repetition #</th>
+				<th>Grade (1-10)</th>
+				<th>Reason for Grade</th>
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>8</td>
+				<td>could have gone lower.</td>
+
+			</tr>
+			<tr>
+				<td>3</td>
+				<td>6</td>
+				<td>Didn't go up for a decent amount.</td>
+			</tr>
+			</table>
+		"""
+		html"Grade set: <b>7</b>"
+		Button link=extraInfo content="More info"
+		Button link=uploadVideo content="Delete Video"
+		Button link=startedWorkout content="Back"
+
+LoggedInPhone id=extraInfo title="More info"
+	List
+		html"<h2>Bench press:</h2>"
+		html"10-06-2025"
+		html"Set 2"
+		html""" 
+			<table>
+			<tr>
+				<th>Rep #</th>
+				<th>Grade (1-10)</th>
+				<th>Reason for Grade</th>
+				<th>Concentric Duration</th>
+				<th>Eccentric Duration</th>
+				<th>Notes</th>
+			</tr>
+			<tr>
+				<td>1</td>
+				<td>7</td>
+				<td>Didn't go down all the way (insufficient depth).</td>
+				<td>0.8 seconds</td>
+				<td>0.9 seconds</td>
+				<td>Focus on achieving full range of motion.</td>
+			</tr>
+			<tr>
+				<td>3</td>
+				<td>6</td>
+				<td>didnt go up all the way.</td>
+				<td>0.9 seconds</td>
+				<td>0.7 seconds</td>
+				<td>make sure to straighten your arm.</td>
+			</tr>
+			</table>
+		"""
+		html"Grade set: <b>7</b>"
+		Button link=video content="Back"
+
+LoggedInPhone id=exercises title="Exercises"
+	List
+		html"<h2>Exercises:</h2>"
+		ListItem text="Bench Press" link="exerciseInfo"
+		ListItem text="Squats"
+		ListItem text="Pull ups"
+		ListItem text="Shoulder press"
+
+	ActionButton link=addExercise
+		RemixIcon icon=add
+
+LoggedInPhone id=exerciseInfo title="Bench Press"
+    Tabs
+        Tab title="History"
+            List
+                html"<h3>June</h3>"
+                ListItem text="06-06-2025"  subtext="3 x Bench Press" link=historyWorkout
+                ListItem text="08-05-2025" subtext="3 x Bench Press"
+                ListItem text="22-05-2025" subtext="3 x Bench Press"
+                ListItem text="02-04-2025" subtext="3 x Bench Press"
+                ListItem text="28-04-2025" subtext="3 x Bench Press"
+        Tab title="Personal Record" selected={true}
+            List
+            	html"<h2> Personal Record:</h2>"
+            	html"""
+            	<div style="border-style: solid; padding: 10px;">
+            	<table>
+					<tr>
+						<th>Weight</th>
+						<th>Reps</th>
+						<th></t
+					</tr>
+					<tr>
+						<td>120kg</td>
+						<td>1</td>
+						<th>Video</th>
+					</tr>
+					<tr>
+						<td>100kg</td>
+						<td>10</td>
+						<th>Video</th>
+					</tr>
+                </table>
+                </div>"""
+        Tab title="Leaderboard"
+            List
+            	html"<h2>Leaderboard friends:</h2>"
+            	html"""
+            	<b>Tim</b><br>
+            	<div style="border-style: solid; padding: 10px;">
+            	<table>
+					<tr>
+						<th>Weight</th>
+						<th>Reps</th>
+						<th></t
+					</tr>
+					<tr>
+						<td>130kg</td>
+						<td>1</td>
+						<th>Video</th>
+					</tr>
+                </table>
+                </div>"""
+            	html"""
+            	<b>You</b><br>
+            	<div style="border-style: solid; padding: 10px;">
+            	<table>
+					<tr>
+						<th>Weight</th>
+						<th>Reps</th>
+						<th></t
+					</tr>
+					<tr>
+						<td>120kg</td>
+						<td>1</td>
+					</tr>
+                </table>
+                </div>"""
+            	html"""
+            	<b>Tom</b><br>
+            	<div style="border-style: solid; padding: 10px;">
+            	<table>
+					<tr>
+						<th>Weight</th>
+						<th>Reps</th>
+						<th></t
+					</tr>
+					<tr>
+						<td>110kg</td>
+						<td>1</td>
+					</tr>
+                </table>
+                </div>"""
+
+
+
+LoggedInPhone id=addExercise title="Add exercise"
+	Input label="Name" value="Bicep Curl"
+	Input label="Muscle worked" value="Bicep"
+	Button link=exercises content="Save"
+
+LoggedInPhone id=friends title="Friends"
+	Tabs
+		Tab title="Add friend" selected={true}
+			Input label="Add friend:" value="Friend name"
+			Button content="Send friend request"
+			html"<br><h3>Friends:</h3>"
+			List
+				ListItem text="Tim" thumbnail=image link=profile
+				ListItem text="Tom" thumbnail=image
+		Tab title="Friend requests 1"
+			html"""
+			<b>Henk</b><br>
+			has send you a friend request<br>
+			"""
+			.wt-columns
+				Button content="Accept"
+				Button content="Reject"
+
+			html"<h3>Friends:</h3>"
+			List
+				ListItem text="Tim" thumbnail=image
+				ListItem text="Tom" thumbnail=image
+
+LoggedInPhone id=profile title="profile"
+    Tabs
+        Tab title="History"
+            List
+                html"<h3>June</h3>"
+                ListItem text="06-06-2025"  subtext="3 x Pull ups &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 100kg\n\n 3 x shoulder press &nbsp80kg" link="historyWorkout"
+                html"<h3>May</h3>"
+                ListItem text="08-05-2025" subtext="3 x Squats"
+                ListItem text="22-05-2025" subtext="3 x Bench Press"
+                html"<h3>April</h3>"
+                ListItem text="02-04-2025" subtext="3 x Squats"
+                ListItem text="28-04-2025" subtext="3 x Bench Press"
+        Tab title="Showcase" selected={true}
+            List
+            	html"<h2> User proudest lifts:</h2>"
+            	html"""
+            	<b>Bench press</b><br>
+            	<div style="border-style: solid; padding: 10px;">
+            	<table>
+					<tr>
+						<th>Weight</th>
+						<th>Reps</th>
+						<th></t
+					</tr>
+					<tr>
+						<td>100kg</td>
+						<td>6</td>
+						<th>Video</th>
+					</tr>
+                </table>
+                </div>"""
+            	html"""
+            	<b>Squats</b><br>
+            	<div style="border-style: solid; padding: 10px;">
+            	<table>
+					<tr>
+						<th>Weight</th>
+						<th>Reps</th>
+						<th></t
+					</tr>
+					<tr>
+						<td>140kg</td>
+						<td>6</td>
+						<th>Video</th>
+					</tr>
+                </table>
+                </div>"""
+    Button link=exercisesShowcase content="Choose lifts"
+
+
+LoggedInPhone id=exercisesShowcase title="Exercises to show"
+	List
+		html"<h2>Exercises:</h2>"
+		ListItem text="Bench Press" link="exerciseShow"
+		ListItem text="Squats"
+		ListItem text="Pull ups"
+		ListItem text="Shoulder press"
+
+LoggedInPhone id=exerciseShow title="Bench Press"
+
+    List
+        html"<h2> Personal Records:</h2>"
+        html"""
+		<table>
+			<tr>
+				<th>Weight</th>
+				<th>Reps</th>
+				<th></t
+			</tr>
+		</table>"""
+        Button link=profile content="120kg 1 Video"
+        Button link=profile content="100kg 15 Video"
+
+    
